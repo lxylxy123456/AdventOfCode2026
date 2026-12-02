@@ -1,4 +1,5 @@
 These are your personal leaderboard times:
 
 Day   -Part 1-   -Part 2-
+  2   00:05:22   00:08:36
   1   10:55:01   10:55:52
