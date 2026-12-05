@@ -65,8 +65,37 @@ def part_1(lines):
 
 def part_2(lines):
 	s = 0
-	for i in lines:
-		i
+	line, = lines
+	fs = []
+	for i in line.split():
+		if i == '[oct]':
+			fs.append((lambda x: int(oct(x)[2:]), ))
+		elif i == '[bksp]':
+			fs.append((lambda x: int(str(i)[:-1] or '0'), ))
+		elif m := re.fullmatch(r'\[(\d)\]', i):
+			a = m.group(1)
+			fs.append((lambda x, y: int(str(x) + y), a))
+		elif m := re.fullmatch(r'\[\*(\d)\]', i):
+			a = int(m.group(1))
+			fs.append((lambda x, y: x * y, a))
+		elif m := re.fullmatch(r'\[/(\d)\]', i):
+			a = int(m.group(1))
+			fs.append((lambda x, y: x // y, a))
+		elif m := re.fullmatch(r'\[(\d)\-\>(\d)\]', i):
+			a, b = m.groups()
+			fs.append((lambda x, y, z: int(str(x).replace(y, z)), a, b))
+		else:
+			assert(0)
+	ans = set()
+	frontier = {0}
+	while frontier:
+		i = frontier.pop()
+		ans.add(i)
+		for jf, *ja in fs:
+			n = jf(i, *ja)
+			if len(str(n)) < 5 and n not in ans:
+				frontier.add(n)
+	s = sum(ans)
 	return s
 
 if __name__ == '__main__':
