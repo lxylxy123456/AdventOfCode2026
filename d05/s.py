@@ -38,7 +38,7 @@ def part_1(lines):
 		if i == '[oct]':
 			fs.append((lambda x: int(oct(x)[2:]), ))
 		elif i == '[bksp]':
-			fs.append((lambda x: int(str(i)[:-1] or '0'), ))
+			fs.append((lambda x: int(str(x)[:-1] or '0'), ))
 		elif m := re.fullmatch(r'\[(\d)\]', i):
 			a = m.group(1)
 			fs.append((lambda x, y: int(str(x) + y), a))
@@ -73,7 +73,7 @@ def part_2(lines):
 		if i == '[oct]':
 			fs.append((lambda x: int(oct(x)[2:]), ))
 		elif i == '[bksp]':
-			fs.append((lambda x: int(str(i)[:-1] or '0'), ))
+			fs.append((lambda x: int(str(x)[:-1] or '0'), ))
 		elif m := re.fullmatch(r'\[(\d)\]', i):
 			a = m.group(1)
 			fs.append((lambda x, y: int(str(x) + y), a))
