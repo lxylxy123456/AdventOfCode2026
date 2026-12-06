@@ -55,38 +55,35 @@ def part_1(lines):
 		assert(0)
 	v1 = k
 	v2 = next(iter(v))
-	if 1:
-		v1 = 4
-		v2 = 9
 	# Build grid
 	L = round(math.sqrt(len(g.E)))
 	assert len(g.E) == L**2
 	grid = []
-	for count1 in range(L):
-		grid.append([])
-		grid[-1].append(v1)
-		if count1 < L - 1:
-			next_v1, = g.get_edges(v1).difference({v2})
+	# First line
+	grid.append([])
+	grid[-1].append(v1)
+	for count2 in range(L - 1):
+		grid[-1].append(v2)
+		g.remove_edge(v1, v2)
+		v1 = v2
+		if count2 < L - 2:
+			v2 = sorted(g.get_edges(v2),
+						key=lambda x: len(g.get_edges(x)))[0]
 		else:
-			next_v1 = None
-		next_v2 = None
-		for count2 in range(L - 1):
-			grid[-1].append(v2)
-			g.remove_edge(v1, v2)
-			v1 = v2
-			if count1 == L - 1:
-				0/0
-			if count2 < L - 2:
-				if count2 == 0:
-					next_v2 = sorted(g.get_edges(v2),
-									 key=lambda x: len(g.get_edges(x)))[1]
-				v2 = sorted(g.get_edges(v2),
-							key=lambda x: len(g.get_edges(x)))[0]
-			else:
-				v2 = None
-		v1 = next_v1
-		v2 = next_v2
-	s = 0
+			v2 = None
+	# Rest lines
+	for _ in range(1, L):
+		grid.append([])
+		for i in grid[-2]:
+			v, = g.get_edges(i)
+			grid[-1].append(v)
+			g.remove_edge(i, v)
+		for s, d in zip(grid[-1][1:], grid[-1][:-1]):
+			g.remove_edge(s, d)
+	# Check all edges are used
+	for i in g.E.values():
+		assert not i
+	s = grid[L//2][L//2]
 	return s
 
 def part_2(lines):
