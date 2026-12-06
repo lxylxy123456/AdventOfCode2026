@@ -41,7 +41,7 @@ class Graph:
 	def get_edges(self, s):
 		return self.E[s]
 
-def part_1(lines):
+def common(lines):
 	g = Graph()
 	for i in lines:
 		s, ds = i.split('-')
@@ -83,14 +83,61 @@ def part_1(lines):
 	# Check all edges are used
 	for i in g.E.values():
 		assert not i
+	return grid, L
+
+def part_1(lines):
+	grid, L = common(lines)
 	s = grid[L//2][L//2]
 	return s
 
+def transpose(grid, L):
+	new_grid = []
+	for i in range(L):
+		new_grid.append([])
+		for j in range(L):
+			new_grid[-1].append(grid[j][i])
+	return new_grid
+
+def rotate(grid, L):
+	new_grid = []
+	for i in range(L):
+		new_grid.append([])
+		for j in range(L):
+			new_grid[-1].append(grid[j][L - 1 - i])
+	return new_grid
+
+C1 = (47, 30)
+C2 = (29, 59)
+C3 = (56, 35)
+
+def find_orientation(grid, L):
+	for _ in range(2):
+		for _ in range(4):
+			for index, i in enumerate(grid):
+				for jndex, j in enumerate(i):
+					if j == 1:
+						c1 = (index, jndex)
+					if j == 2:
+						c2 = (index, jndex)
+					if j == 3:
+						c3 = (index, jndex)
+			if (c1[0] - c2[0] == C1[0] - C2[0] and
+				c1[1] - c2[1] == C1[1] - C2[1] and
+				c1[0] - c3[0] == C1[0] - C3[0] and
+				c1[1] - c3[1] == C1[1] - C3[1]):
+				return grid, c1
+			grid = rotate(grid, L)
+		grid = transpose(grid, L)
+
 def part_2(lines):
-	s = 0
-	for i in lines:
-		i
-	return s
+	grid, L = common(lines)
+	grid, c1 = find_orientation(grid, L)
+	assert grid[c1[0]][c1[1]] == 1
+	offset = (C1[0] - c1[0], C1[1] - c1[1])
+	for index, i in enumerate(grid):
+		for jndex, j in enumerate(i):
+			if j == 2026:
+				return '%d,%d' % (offset[0] + index, offset[1] + jndex)
 
 if __name__ == '__main__':
 	main()
