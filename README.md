@@ -12,11 +12,13 @@
 |[d04](d04)|[q.txt](d04/q.txt)|[ex.txt](d04/ex.txt), [2](d04/ex2.txt)|[in.txt](d04/in.txt)|[s.py](d04/s.py)|[`zO00uVA7UOM`](https://youtu.be/zO00uVA7UOM)||
 |[d05](d05)|[q.txt](d05/q.txt)|[ex.txt](d05/ex.txt)|[in.txt](d05/in.txt)|[s.py](d05/s.py)|[`jUbtnecAdpU`](https://youtu.be/jUbtnecAdpU)||
 |[d06](d06)|[q.txt](d06/q.txt)|[ex.txt](d06/ex.txt)|[in.txt](d06/in.txt)|[s.py](d06/s.py)|[`nQoBDMOB__A`](https://youtu.be/nQoBDMOB__A)||
+|[d07](d07)|[q.txt](d07/q.txt)|[ex.txt](d07/ex.txt)|[in.txt](d07/in.txt)|[s.py](d07/s.py)|[`wXX9iANKgks`](https://youtu.be/wXX9iANKgks)|[tmp.txt](d07/tmp.txt)|
 
 ## My time
 
 ```
 Day   -Part 1-   -Part 2-
+  7   00:17:18   01:15:41
   6   00:33:21   00:45:21
   5   00:11:26   00:15:55
   4   00:03:13   00:04:19

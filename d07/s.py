@@ -1,3 +1,5 @@
+# Youtube: https://youtu.be/wXX9iANKgks
+
 import argparse, math, sys, re, functools, operator, itertools, heapq
 from collections import defaultdict, Counter, deque
 #sys.setrecursionlimit(100000000)
@@ -87,7 +89,7 @@ def avg2(x, y):
 	xy = x + y
 	return xy / 2
 
-def part_2(lines):
+def part_2_old(lines):
 	s = 0
 	# target: (code, [dependencies], offset)
 	# code: 'at', 'rel', 'x2', 'h'
@@ -186,7 +188,7 @@ def part_2(lines):
 #	print(len(rules))
 #	print(location['X'])
 
-def part_2_old(lines):
+def part_2(lines):
 	eqs_x = []
 	eqs_y = []
 	vs_x = set()
@@ -219,12 +221,14 @@ def part_2_old(lines):
 			vs_y.add('%s_y' % c)
 		else:
 			assert 0
-	print('solve([%s], [%s]);' % (', '.join(eqs_x), ', '.join(vs_x)))
-	print('solve([%s], [%s]);' % (', '.join(eqs_y), ', '.join(vs_y)))
-	print(len(eqs_x))
-	print(len(vs_x))
-	print(len(eqs_y))
-	print(len(vs_y))
+	if 0:
+		print('solve([%s], [%s]);' % (', '.join(eqs_x), ', '.join(vs_x)))
+		print('solve([%s], [%s]);' % (', '.join(eqs_y), ', '.join(vs_y)))
+		print(len(eqs_x))
+		print(len(vs_x))
+		print(len(eqs_y))
+		print(len(vs_y))
+	# Ask Maxima to solve ...
 	return '15699,13150'
 
 if __name__ == '__main__':
