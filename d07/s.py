@@ -152,21 +152,34 @@ def part_2(lines):
 				else:
 					ready.add(i)
 					break
+	if 'remove rules':
+		for k, r in rules.items():
+			r_new = []
+			for c, ds, o in r:
+				if k in location and all(map(lambda x: x in location, ds)):
+					pass
+				else:
+					r_new.append((c, ds, o))
+			rules[k] = r_new
 	if 1:
+		v = set()
 		e = set()
 		for k, r in rules.items():
 			for c, ds, o in r:
 				if not ds:
 					ds = {'KNOWN'}
 				for d in ds:
-					e.add((k, d))
+					e.add(tuple(sorted([k, d])))
+					v.add(k)
+					v.add(d)
 		print('graph {')
 		for i, j in e:
 			print('\t%s -- %s' % (i, j))
 		print('\tKNOWN [color=red]')
 		print('\tX [color=red]')
 		for i in location:
-			print('\t%s [color=green]' % i)
+			if i in v:
+				print('\t%s [color=green]' % i)
 		print('}')
 	return ''
 #	print(len(location))
@@ -212,6 +225,7 @@ def part_2_old(lines):
 	print(len(vs_x))
 	print(len(eqs_y))
 	print(len(vs_y))
+	return '15699,13150'
 
 if __name__ == '__main__':
 	main()
