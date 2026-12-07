@@ -222,13 +222,15 @@ def part_2(lines):
 		else:
 			assert 0
 	if 0:
-		# Can solve quickly using fast_linsolve (needs "load(affine)$").
-		print('solve([%s], [%s]);' % (', '.join(eqs_x), ', '.join(vs_x)))
-		print('solve([%s], [%s]);' % (', '.join(eqs_y), ', '.join(vs_y)))
-		print(len(eqs_x))
-		print(len(vs_x))
-		print(len(eqs_y))
-		print(len(vs_y))
+		print('load(affine)$')
+		print('fast_linsolve([%s], [%s]);' %
+			  (', '.join(eqs_x), ', '.join(vs_x)))
+		print('fast_linsolve([%s], [%s]);' %
+			  (', '.join(eqs_y), ', '.join(vs_y)))
+		#print(len(eqs_x))
+		#print(len(vs_x))
+		#print(len(eqs_y))
+		#print(len(vs_y))
 	# Ask Maxima to solve ...
 	return '15699,13150'
 
