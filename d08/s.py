@@ -81,9 +81,8 @@ def part_2(lines):
 		y = step - 1
 		data.append((x, 0, l, y))
 		ls += l
-		if step % 100000 == 0:
-			print(step, data[-1])
-	print(len(data))
+		#if step % 100000 == 0:
+		#	print(step, data[-1])
 	# Read
 	s = []
 	for i in range(ps - 1, ps - 1 + pl):
