@@ -159,30 +159,6 @@ def is_connectable_2(board, si, sj, di, dj):
 	else:
 		return 0
 
-def get_connected(board, seed):
-	Bi = range(len(board))
-	Bj = range(len(board[0]))
-	area = set()
-	border = {seed}
-	use_count = Counter()
-	while border:
-		xi, xj = border.pop()
-		area.add((xi, xj))
-		for di, dj in DIRECTIONS:
-			yi, yj = xi + di, xj + dj
-			if (yi, yj) in area:
-				continue
-			if (is_connectable_2(board, xi, xj, yi, yj) == 2 and
-				is_connectable_2(board, yi, yj, xi, xj) == 2):
-				border.add((yi, yj))
-				use_count[(xi, xj)] += 1
-				use_count[(yi, yj)] += 1
-	ends = set()
-	for i in area:
-		if use_count[i] != 2:
-			ends.add(i)
-	return ends, area
-
 class Lines:
 	def __init__(self):
 		# (peer, length)
@@ -290,8 +266,7 @@ def solve_2(board, check, Bi, Bj, dots, ntrace, lines):
 	dots.difference_update(changed)
 	if not dots:
 		#print(*map(''.join, board), sep='\n', end='\n\n')
-		if len(get_connected(board, (0, 0))[1]) == ntrace:
-			return True
+		return True
 	else:
 		# Start trying
 		xi, xj = dots.pop()
