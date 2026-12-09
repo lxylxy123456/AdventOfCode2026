@@ -256,29 +256,28 @@ def solve_2(board, check, Bi, Bj, dots, ntrace):
 	dots.difference_update(changed)
 	if not dots:
 		#print(*map(''.join, board), sep='\n', end='\n\n')
-		if len(get_connected(board, (0, 0))[1]) != ntrace:
-			dots.update(changed)
-			for i, j in changed:
-				board[i][j] = '.'
-			return False
-		return True
-	# Start trying
-	xi, xj = dots.pop()
-	for trace in '|-F7LJ':
-		board[xi][xj] = trace
-		for di, dj in DIRECTIONS:
-			c1 = is_connectable_2(board, xi, xj, xi + di, xj + dj)
-			if (xi + di not in Bi) or (xj + dj not in Bj):
-				c2 = 0
-			else:
-				c2 = is_connectable_2(board, xi + di, xj + dj, xi, xj)
-			if {c1, c2} == {0, 2}:
-				break
-		else:
-			if solve_2(board, {(xi, xj)}, Bi, Bj, dots, ntrace):
-				return True
-		board[xi][xj] = '.'
-	dots.add((xi, xj))
+		if len(get_connected(board, (0, 0))[1]) == ntrace:
+			return True
+	else:
+		# TODO: check for small circles in changed
+		if 1:
+			# Start trying
+			xi, xj = dots.pop()
+			for trace in '|-F7LJ':
+				board[xi][xj] = trace
+				for di, dj in DIRECTIONS:
+					c1 = is_connectable_2(board, xi, xj, xi + di, xj + dj)
+					if (xi + di not in Bi) or (xj + dj not in Bj):
+						c2 = 0
+					else:
+						c2 = is_connectable_2(board, xi + di, xj + dj, xi, xj)
+					if {c1, c2} == {0, 2}:
+						break
+				else:
+					if solve_2(board, {(xi, xj)}, Bi, Bj, dots, ntrace):
+						return True
+				board[xi][xj] = '.'
+			dots.add((xi, xj))
 	dots.update(changed)
 	for i, j in changed:
 		board[i][j] = '.'
