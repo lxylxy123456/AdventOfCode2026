@@ -144,24 +144,6 @@ def part_1(lines):
 	s = get_time(board)
 	return s
 
-def is_connectable_2(board, si, sj, di, dj):
-	# Whether di connects to si ('.')
-	# 2: always connects; 1: can connect; 0: never connects
-	Bi = range(len(board))
-	Bj = range(len(board[0]))
-	assert si in Bi and sj in Bj
-	#assert board[si][sj] == '.'
-	if not (di in Bi and dj in Bj):
-		return 0
-	elif board[di][dj] == '.':
-		return 1
-	elif board[di][dj] == '#':
-		return 0
-	elif (si, sj) in get_neighbors(board, di, dj):
-		return 2
-	else:
-		return 0
-
 class Lines:
 	def __init__(self):
 		# (peer, length, self_extend, peer_extend)
@@ -213,10 +195,6 @@ class Lines:
 			else:
 				self.add_line((index, jndex), (index, jndex), 1, a, b)
 		return None
-	#def copy(self):
-	#	ans = Lines()
-	#	ans.lines = self.lines.copy()
-	#	return ans
 
 def solve_2(board, check, Bi, Bj, dots, ntrace, lines):
 	while check:
@@ -243,7 +221,7 @@ def solve_2(board, check, Bi, Bj, dots, ntrace, lines):
 					if (ci + di in Bi and cj + dj in Bj and
 						board[ci + di][cj + dj] == '.'):
 						check.add((ci + di, cj + dj))
-		# Cut loops
+		# Cut loops (idea from Fadi88's program)
 		for (ci, cj), dot in dots.items():
 			for di, dj in DIRECTIONS:
 				si, sj = ci + di, cj + dj
@@ -260,78 +238,6 @@ def solve_2(board, check, Bi, Bj, dots, ntrace, lines):
 					dot.difference_update(remove)
 					check.add((ci, cj))
 	assert not dots
-	return True
-	breakpoint()
-
-	while 0:
-			conn_map = {}
-			for yi, yj in DIRECTIONS:
-				conn_map[(yi, yj)] = \
-					is_connectable(board, xi, xj, xi + yi, xj + yj)
-			c = Counter(conn_map.values())
-			assert c[2] <= 2
-			assert c[0] <= 2
-			conn_dirs = set()
-			if c[2] == 2:
-				for k, v in conn_map.items():
-					if v == 2:
-						conn_dirs.add(k)
-			elif c[0] == 2:
-				for k, v in conn_map.items():
-					if v != 0:
-						conn_dirs.add(k)
-			else:
-				continue
-			assert len(conn_dirs) == 2
-			if conn_dirs == {(1, 0), (-1, 0)}:
-				board[xi][xj] = '|'
-			elif conn_dirs == {(0, 1), (0, -1)}:
-				board[xi][xj] = '-'
-			elif conn_dirs == {(1, 0), (0, 1)}:
-				board[xi][xj] = 'F'
-			elif conn_dirs == {(1, 0), (0, -1)}:
-				board[xi][xj] = '7'
-			elif conn_dirs == {(-1, 0), (0, 1)}:
-				board[xi][xj] = 'L'
-			elif conn_dirs == {(-1, 0), (0, -1)}:
-				board[xi][xj] = 'J'
-			else:
-				assert 0
-			#print(xi, xj, board[xi][xj])
-			dots.remove((xi, xj))
-			check.add((xi, xj))
-			cycle = lines.add_trace(board, xi, xj)
-			assert cycle is None or cycle == ntrace
-	0/0
-	if not dots:
-		#print(*map(''.join, board), sep='\n', end='\n\n')
-		return True
-	else:
-		# Start trying
-		xi, xj = dots.pop()
-		for trace in '|-F7LJ':
-			board[xi][xj] = trace
-			for di, dj in DIRECTIONS:
-				c1 = is_connectable_2(board, xi, xj, xi + di, xj + dj)
-				if (xi + di not in Bi) or (xj + dj not in Bj):
-					c2 = 0
-				else:
-					c2 = is_connectable_2(board, xi + di, xj + dj, xi, xj)
-				if {c1, c2} == {0, 2}:
-					break
-			else:
-				new_lines = lines.copy()
-				cycle = new_lines.add_trace(board, xi, xj)
-				if cycle is None or cycle == ntrace:
-					if solve_2(board, {(xi, xj)}, Bi, Bj, dots, ntrace,
-							   new_lines):
-						return True
-			board[xi][xj] = '.'
-		dots.add((xi, xj))
-	dots.update(changed)
-	for i, j in changed:
-		board[i][j] = '.'
-	return False
 
 def part_2(lines):
 	# Got hint from: https://www.reddit.com/r/adventofcode/s/dvUDSm3Tbh
@@ -352,7 +258,7 @@ def part_2(lines):
 				assert lines.add_trace(board, index, jndex) is None
 			if j != '#':
 				ntrace += 1
-	assert solve_2(board, check, Bi, Bj, dots, ntrace, lines)
+	solve_2(board, check, Bi, Bj, dots, ntrace, lines)
 	s = get_time(board)
 	return s
 
