@@ -14,7 +14,7 @@
 |[d06](d06)|[q.txt](d06/q.txt)|[ex.txt](d06/ex.txt)|[in.txt](d06/in.txt)|[s.py](d06/s.py)|[`nQoBDMOB__A`](https://youtu.be/nQoBDMOB__A)||
 |[d07](d07)|[q.txt](d07/q.txt)|[ex.txt](d07/ex.txt)|[in.txt](d07/in.txt)|[s.py](d07/s.py)|[`wXX9iANKgks`](https://youtu.be/wXX9iANKgks)|[maxima.txt](d07/maxima.txt)|
 |[d08](d08)|[q.txt](d08/q.txt)|[ex.txt](d08/ex.txt)|[in.txt](d08/in.txt)|[s.py](d08/s.py)|[`A60hPMOzOlM`](https://youtu.be/A60hPMOzOlM)||
-|[d09](d09)|[q.txt](d09/q.txt)|[ex.txt](d09/ex.txt), [2](d09/ex2.txt)|[in.txt](d09/in.txt)|[s.py](d09/s.py), [_manual](d09/s_manual.py), [_old](d09/s_old.py), [_old2](d09/s_old2.py)|[`eSL9-vEKpHo`](https://youtu.be/eSL9-vEKpHo)|[in_manual.txt](d09/in_manual.txt)|
+|[d09](d09)|[q.txt](d09/q.txt)|[ex.txt](d09/ex.txt), [2](d09/ex2.txt)|[in.txt](d09/in.txt)|[s.py](d09/s.py)|[`eSL9-vEKpHo`](https://youtu.be/eSL9-vEKpHo)|[manual_in.txt](d09/manual_in.txt), [manual_s.py](d09/manual_s.py), [old2_s.py](d09/old2_s.py), [old_s.py](d09/old_s.py)|
 
 ## My time
 
