@@ -117,8 +117,6 @@ LJLJL----J
 Deduce the shapes of as many damaged traces as you can on the soft serve machine's mainboard. How many microseconds would it take to print a partially-repaired mainboard with as many traces as you can deduce?
 
 Your puzzle answer was 8032178477.
-
-The first half of this puzzle is complete! It provides one gold star: *
 --- Part Two ---
 
 It still isn't clear where the remaining damaged traces need to go, so you analyze the components on the other side of the mainboard. After some careful scrutiny (and accidentally poking yourself at least once with a particularly sharp bit of wire), you determine that the machine will only function if every trace on the board forms a single connected circuit.
@@ -160,9 +158,13 @@ This larger mainboard would take 2663193 microseconds to print.
 
 Figure out how to fully repair every damaged trace in the soft serve machine's mainboard. How many microseconds would it take to print?
 
-Answer:
+Your puzzle answer was 8716481185.
 
-Although it hasn't changed, you can still get your puzzle input.
+Both parts of this puzzle are complete! They provide two gold stars: **
+
+At this point, you should return to your Advent calendar and try another puzzle.
+
+If you still want to see it, you can get your puzzle input.
 
 You can also [Shareon Bluesky Twitter Mastodon] this puzzle.
 
