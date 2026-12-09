@@ -259,8 +259,17 @@ def solve_2(board, check, Bi, Bj, dots, ntrace):
 		if len(get_connected(board, (0, 0))[1]) == ntrace:
 			return True
 	else:
-		# TODO: check for small circles in changed
-		if 1:
+		# Check for small circles in changed
+		not_checked = changed.copy()
+		small_circle = False
+		while not_checked:
+			x = not_checked.pop()
+			ends, area = get_connected(board, x)
+			if not (ends or len(area) == ntrace):
+				small_circle = True
+				break
+			not_checked.difference_update(area)
+		if not small_circle:
 			# Start trying
 			xi, xj = dots.pop()
 			for trace in '|-F7LJ':
