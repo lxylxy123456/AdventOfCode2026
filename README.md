@@ -14,11 +14,13 @@
 |[d06](d06)|[q.txt](d06/q.txt)|[ex.txt](d06/ex.txt)|[in.txt](d06/in.txt)|[s.py](d06/s.py)|[`nQoBDMOB__A`](https://youtu.be/nQoBDMOB__A)||
 |[d07](d07)|[q.txt](d07/q.txt)|[ex.txt](d07/ex.txt)|[in.txt](d07/in.txt)|[s.py](d07/s.py)|[`wXX9iANKgks`](https://youtu.be/wXX9iANKgks)|[maxima.txt](d07/maxima.txt)|
 |[d08](d08)|[q.txt](d08/q.txt)|[ex.txt](d08/ex.txt)|[in.txt](d08/in.txt)|[s.py](d08/s.py)|[`A60hPMOzOlM`](https://youtu.be/A60hPMOzOlM)||
+|[d09](d09)|[q.txt](d09/q.txt)|[ex.txt](d09/ex.txt), [2](d09/ex2.txt)|[in.txt](d09/in.txt)|[s.py](d09/s.py), [2](d09/s2.py)|[`eSL9-vEKpHo`](https://youtu.be/eSL9-vEKpHo)|[in2.txt](d09/in2.txt)|
 
 ## My time
 
 ```
 Day   -Part 1-   -Part 2-
+  9   00:29:50          -
   8   00:05:21   00:32:52
   7   00:17:18   01:15:41
   6   00:33:21   00:45:21
