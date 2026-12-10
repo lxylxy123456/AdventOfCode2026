@@ -15,12 +15,14 @@
 |[d07](d07)|[q.txt](d07/q.txt)|[ex.txt](d07/ex.txt)|[in.txt](d07/in.txt)|[s.py](d07/s.py)|[`wXX9iANKgks`](https://youtu.be/wXX9iANKgks)|[maxima.txt](d07/maxima.txt)|
 |[d08](d08)|[q.txt](d08/q.txt)|[ex.txt](d08/ex.txt)|[in.txt](d08/in.txt)|[s.py](d08/s.py)|[`A60hPMOzOlM`](https://youtu.be/A60hPMOzOlM)||
 |[d09](d09)|[q.txt](d09/q.txt)|[ex.txt](d09/ex.txt), [2](d09/ex2.txt)|[in.txt](d09/in.txt)|[s.py](d09/s.py)|[`eSL9-vEKpHo`](https://youtu.be/eSL9-vEKpHo)|[manual_in.txt](d09/manual_in.txt), [manual_s.py](d09/manual_s.py), [old2_s.py](d09/old2_s.py), [old_s.py](d09/old_s.py)|
+|[d10](d10)|[q.txt](d10/q.txt)|[ex.txt](d10/ex.txt)|[in.txt](d10/in.txt)|[s.py](d10/s.py)|[`rn-o1S92piE`](https://youtu.be/rn-o1S92piE)|[manual.py](d10/manual.py), [tmp.txt](d10/tmp.txt)|
 
 ## My time
 
 ```
 Day   -Part 1-   -Part 2-
-  9   00:29:50          -
+ 10   00:28:27   02:06:18
+  9   00:29:50   09:44:38
   8   00:05:21   00:32:52
   7   00:17:18   01:15:41
   6   00:33:21   00:45:21

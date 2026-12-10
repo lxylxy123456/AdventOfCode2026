@@ -1,3 +1,5 @@
+# Youtube: https://youtu.be/rn-o1S92piE
+
 import argparse, math, sys, re, functools, operator, itertools, heapq
 from collections import defaultdict, Counter, deque
 #sys.setrecursionlimit(100000000)
@@ -99,7 +101,7 @@ def solve_region_2(lines):
 			assert i not in counts
 			counts[i] = cur
 			if set(i) == set(shelter_locations):
-				print(counts[i])
+				#print(counts[i])
 				return counts[i]
 		cur += 1
 		new_boundary = set()
@@ -111,6 +113,16 @@ def solve_region_2(lines):
 		boundary = new_boundary
 	assert 0
 
+KNOWN = [
+	'#########################################################################',
+	'#@....#@....#@....#@....#@....#@..#.#@....#@#...#@....#@....#@#...#@....#',
+	'#.#.###.###.###.#.#.###.###.#.#.#.#.#.###.#.#.#.#.###.#####.#.###.###.#.#',
+	'#.#...#.#...#.#.#.#...#.#...#.#.#.#.#.#.#.#...#.#.#.#.#.....#...#.#...#.#',
+	'#.#####.#.###.#.#.#.#.#.#.#######.#.#.#.#.#.#####.#.#.#.###.#.#.#.#.###.#',
+	'#....S#.#..S#...#S#.#.#S#....S#....S#...#S#....S#.#..S#...#S#.#..S#...#S#',
+	'#########################################################################',
+]
+
 def part_2(lines):
 	s = 1
 	regions = [[]]
@@ -120,7 +132,7 @@ def part_2(lines):
 		else:
 			regions[-1].append(list(i))
 	for index, lines in enumerate(regions):
-		if index == 1:
+		if index == 1 and list(map(list, KNOWN)) == lines:
 			# Manually found solution with 26 insts: RRRRDDDLUULLLDRDRDLLDDRRRR
 			# tmp.txt shows that at least 25 insts are needed
 			# By submitting the answer two times, I know the answer is 25
