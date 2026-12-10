@@ -94,6 +94,7 @@ def solve_region_2(lines):
 			elif j == 'S':
 				shelter_locations.append((index, jndex))
 	counts = {}
+	#paths = {tuple(robot_locations): ''}
 	cur = 0
 	boundary = {tuple(robot_locations)}
 	while boundary:
@@ -102,6 +103,7 @@ def solve_region_2(lines):
 			counts[i] = cur
 			if set(i) == set(shelter_locations):
 				#print(counts[i])
+				#print(paths[i])
 				return counts[i]
 		cur += 1
 		new_boundary = set()
@@ -110,6 +112,10 @@ def solve_region_2(lines):
 				new_i = move(lines, i, di, dj)
 				if new_i not in counts:
 					new_boundary.add(new_i)
+					#if new_i not in paths:
+					#	paths[new_i] = paths[i] + \
+					#					{(0, -1): 'L', (-1, 0): 'U', \
+					#					 (0, 1): 'R', (1, 0): 'D'}[(di, dj)]
 		boundary = new_boundary
 	assert 0
 
@@ -136,6 +142,8 @@ def part_2(lines):
 			# Manually found solution with 26 insts: RRRRDDDLUULLLDRDRDLLDDRRRR
 			# tmp.txt shows that at least 25 insts are needed
 			# By submitting the answer two times, I know the answer is 25
+			# Afterwards, by solving tmp2.txt, found solution with 25 insts
+			# that works for the original puzzle: RRRRDDDLLUULLDRRDLLDDRRRR
 			s *= 25
 			continue
 		s *= solve_region_2(lines)
