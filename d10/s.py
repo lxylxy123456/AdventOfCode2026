@@ -38,7 +38,51 @@ def move(lines, robot_locations, di, dj):
 			ans.append((ri, rj))
 	return tuple(ans)
 
+def solve_robot_1(lines, robot_location):
+	counts = {}
+	cur = 0
+	boundary = {(robot_location,)}
+	while boundary:
+		for i in boundary:
+			assert i not in counts
+			counts[i] = cur
+			if lines[i[0][0]][i[0][1]] == 'S':
+				#print(counts[i])
+				return counts[i]
+		cur += 1
+		new_boundary = set()
+		for i in boundary:
+			for di, dj in [(0, -1), (-1, 0), (0, 1), (1, 0)]:
+				new_i = move(lines, i, di, dj)
+				if new_i not in counts:
+					new_boundary.add(new_i)
+		boundary = new_boundary
+	assert 0
+
 def solve_region_1(lines):
+	robot_locations = []
+	for index, i in enumerate(lines):
+		for jndex, j in enumerate(i):
+			if j == '@':
+				robot_locations.append((index, jndex))
+	ans = 0
+	for i in robot_locations:
+		ans += solve_robot_1(lines, i)
+	return ans
+
+def part_1(lines):
+	s = 1
+	regions = [[]]
+	for i in lines:
+		if not i:
+			regions.append([])
+		else:
+			regions[-1].append(list(i))
+	for lines in regions:
+		s *= solve_region_1(lines)
+	return s
+
+def solve_region_2(lines):
 	robot_locations = []
 	shelter_locations = []
 	for index, i in enumerate(lines):
@@ -55,7 +99,7 @@ def solve_region_1(lines):
 			assert i not in counts
 			counts[i] = cur
 			if set(i) == set(shelter_locations):
-				print(counts[i])
+				#print(counts[i])
 				return counts[i]
 		cur += 1
 		new_boundary = set()
@@ -67,7 +111,7 @@ def solve_region_1(lines):
 		boundary = new_boundary
 	assert 0
 
-def part_1(lines):
+def part_2(lines):
 	s = 1
 	regions = [[]]
 	for i in lines:
@@ -76,13 +120,7 @@ def part_1(lines):
 		else:
 			regions[-1].append(list(i))
 	for lines in regions:
-		s *= solve_region_1(lines)
-	return s
-
-def part_2(lines):
-	s = 0
-	for i in lines:
-		i
+		s *= solve_region_2(lines)
 	return s
 
 if __name__ == '__main__':
