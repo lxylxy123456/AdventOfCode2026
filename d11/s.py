@@ -63,8 +63,39 @@ def part_1(lines):
 	return acc
 
 def part_2(lines):
-	return 0
 	domain = {2026}
+	for i in reversed(lines):
+		exp = (r'acc = (acc|-?\d+) ([\+\-]) (acc|-?\d+)'
+			   r'(?: if acc ([<>]) (-?\d+))?')
+		op1, op2, op3, cond1, cond2 = re.fullmatch(exp, i).groups()
+		new_domain = set()
+		if cond1 is not None:
+			assert cond2 is not None
+			cond2 = int(cond2)
+			if cond1 == '<':
+				cond = lambda x: x < cond2
+			elif cond1 == '>':
+				cond = lambda x: x > cond2
+			else:
+				assert 0
+		else:
+			assert cond2 is None
+			cond = lambda x: True
+		new_domain.update(itertools.filterfalse(cond, domain))
+
+		if op1 == 'acc':
+			assert op2 == '+' and op3 != 'acc'
+			op3 = int(op3)
+			inv_f = lambda x: x - op3
+		else:
+			assert op2 == '-' and op3 == 'acc'
+			op1 = int(op1)
+			inv_f = lambda x: op1 - x
+		new_domain.update(filter(cond, map(inv_f, domain)))
+		domain = new_domain
+		#print(len(domain), min(domain), max(domain))
+	#print(sorted(domain))
+	return len(domain)
 
 if __name__ == '__main__':
 	main()
