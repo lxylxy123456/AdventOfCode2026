@@ -16,12 +16,15 @@
 |[d08](d08)|[q.txt](d08/q.txt)|[ex.txt](d08/ex.txt)|[in.txt](d08/in.txt)|[s.py](d08/s.py)|[`A60hPMOzOlM`](https://youtu.be/A60hPMOzOlM)||
 |[d09](d09)|[q.txt](d09/q.txt)|[ex.txt](d09/ex.txt), [2](d09/ex2.txt)|[in.txt](d09/in.txt)|[s.py](d09/s.py)|[`eSL9-vEKpHo`](https://youtu.be/eSL9-vEKpHo)|[manual_in.txt](d09/manual_in.txt), [manual_s.py](d09/manual_s.py), [old2_s.py](d09/old2_s.py), [old_s.py](d09/old_s.py)|
 |[d10](d10)|[q.txt](d10/q.txt)|[ex.txt](d10/ex.txt)|[in.txt](d10/in.txt)|[s.py](d10/s.py), [2](d10/s2.py)|[`rn-o1S92piE`](https://youtu.be/rn-o1S92piE)|[manual.py](d10/manual.py), [tmp.txt](d10/tmp.txt), [tmp2.txt](d10/tmp2.txt)|
-|[d11](d11)||[ex.txt](d11/ex.txt)|[in.txt](d11/in.txt)|[s.py](d11/s.py)|[`l0mVjHzSQo8`](https://youtu.be/l0mVjHzSQo8)||
+|[d11](d11)|[q.txt](d11/q.txt)|[ex.txt](d11/ex.txt)|[in.txt](d11/in.txt)|[s.py](d11/s.py)|[`l0mVjHzSQo8`](https://youtu.be/l0mVjHzSQo8)|[bad.txt](d11/bad.txt), [old_s.py](d11/old_s.py)|
+|[d12](d12)|[q.txt](d12/q.txt)|[ex.txt](d12/ex.txt)|[in.txt](d12/in.txt)|[s.py](d12/s.py)|[`Bj32PjHXJT8`](https://youtu.be/Bj32PjHXJT8)||
 
 ## My time
 
 ```
 Day   -Part 1-   -Part 2-
+ 12       >24h       >24h
+ 11       >24h       >24h
  10   00:28:27   02:06:18
   9   00:29:50   09:44:38
   8   00:05:21   00:32:52

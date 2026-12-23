@@ -1,6 +1,8 @@
 These are your personal leaderboard times:
 
 Day   -Part 1-   -Part 2-
+ 12       >24h       >24h
+ 11       >24h       >24h
  10   00:28:27   02:06:18
   9   00:29:50   09:44:38
   8   00:05:21   00:32:52
