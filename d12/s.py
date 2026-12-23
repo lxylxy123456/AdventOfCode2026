@@ -34,6 +34,9 @@ def vec_add(a, b):
 def vec_valid(v, N):
 	return v[0] in range(N) and v[1] in range(N)
 
+def vec_neg(a):
+	return (-a[0], -a[1])
+
 ADJACENT = [(0, -1), (-1, 0), (1, 0), (0, 1)]	# l u d r
 
 def build_mundane(m, N, Nh):
@@ -62,6 +65,78 @@ def build_mundane(m, N, Nh):
 def build_recursive(r, old_dist, N, Nh):
 	#print(*r, sep='\n')
 	# N=5, M=11
+	#   0123456789a
+	# 0  . . . . .
+	# 1 .9.2.t.t.9.
+	# 2  . . . . .
+	# 3 .2.9.2.9.t.
+	# 4  . . . . .
+	# 5 .T.T.t.2.T.
+	# 6  . . . . .
+	# 7 .t.t.t.2.9.
+	# 8  . . . . .
+	# 9 .9.9.t.9.t.
+	# a  . . . . .
+	M = N * 2 + 1
+	ends = [(N, 0), (0, N), (N * 2, N), (N, N * 2)]	# l u d r
+	edges = []
+	for i in range(1, N * 2 + 1, 2):
+		edges.append((i, 0))
+	for i in range(1, N * 2 + 1, 2):
+		edges.append((0, i))
+	for i in range(1, N * 2 + 1, 2):
+		edges.append((N * 2, i))
+	for i in range(1, N * 2 + 1, 2):
+		edges.append((i, N * 2))
+
+	ends_dists = {}
+	for start in edges:
+		dist = {}
+		boundary = [(0, start)]
+		while boundary:
+			d, p = heapq.heappop(boundary)
+			if p in dist:
+				assert dist[p] <= d
+				continue
+			dist[p] = d
+			if p[0] % 2 == 0:
+				assert p[1] % 2 == 1
+				firsts = [(-1, 0), (1, 0)]
+			else:
+				assert p[1] % 2 == 0
+				firsts = [(0, -1), (0, 1)]
+			for first in firsts:
+				q = vec_add(p, first)
+				for second in ADJACENT:
+					if second == vec_neg(first):
+						continue
+					qq = vec_add(q, second)
+					if not vec_valid(qq, M):
+						continue
+					fi = ADJACENT.index(vec_neg(first))
+					si = ADJACENT.index(second)
+					dd = old_dist[r[q[0]//2][q[1]//2]][fi][si]
+					if dd != float('inf'):
+						heapq.heappush(boundary, (d + dd, qq))
+		for i in edges:
+			if i == start:
+				assert dist[i] == 0
+			elif dist.get(i, float('inf')) != float('inf'):
+				assert start in ends and i in ends
+		if start in ends:
+			for i in ends:
+				ends_dists[start, i] = dist.get(i, float('inf'))
+
+	ans = []
+	for i in ends:
+		ans.append([])
+		for j in ends:
+			ans[-1].append(ends_dists[i, j])
+	return ans
+
+def build_recursive_slow(r, old_dist, N, Nh):
+	#print(*r, sep='\n')
+	# N=5
 	#   0123456789a
 	# 0  . . . . .
 	# 1 .9.2.t.t.9.
@@ -120,7 +195,6 @@ def build_recursive(r, old_dist, N, Nh):
 		ans.append([])
 		for j in ends:
 			ans[-1].append(l[i, j])
-	0/0
 	return ans
 
 def part_1(lines):
@@ -181,7 +255,7 @@ def part_1(lines):
 		for c, r in recursive.items():
 			assert c not in dist
 			dist[c] = build_recursive(r, old_dist, N, Nh)
-		print(dist['T'][0][3] - 1)
+		#print(dist['T'][0][3] - 1)
 	s = dist['T'][0][3] - 1
 	return s
 
